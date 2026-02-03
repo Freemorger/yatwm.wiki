@@ -22,7 +22,7 @@ Then, you have several options.
 1. Run straightaway
 ```sh
 # If you're in tui
-./yatwm & 
+./yatwm 
 ```
 2. X11 way:
 ```
@@ -50,3 +50,6 @@ sh = "zsh"
 # Use Super+b to run firefox (or change to other browser). 
 "mod+b" = "firefox"
 ```
+## What's next?
+- Rice your yatwm - see [Config main info wiki page](https://github.com/Freemorger/yatwm/wiki/Config:-main-info)    
+- Enjoy it.
