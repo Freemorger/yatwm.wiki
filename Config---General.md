@@ -21,7 +21,7 @@ mainmod = "alt"
 ### Default value
 "sh" - generic shell, available on most *nix systems. Though it's may be not what you usually use.
 ### Permitted values
-Strings with your shell name. The importnat thing is, it should be working.     
+Strings with your shell name. The important thing is, it should be working.     
 On linux and some other systems you may check your current shell using `echo $SHELL` terminal command.    
 ### Example
 ```toml
