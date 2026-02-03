@@ -11,8 +11,8 @@ Tables in yatwm config:
 `[general]` - table with mixed general fields, like `mainmod` and others. [Wiki page](https://github.com/Freemorger/yatwm/wiki/Config---General)
 `[shortcuts]` - table with user's custom shortcuts. [Wiki page](https://github.com/Freemorger/yatwm/wiki/Config-Shortcuts)         
 ### Case-sensitivity
-Modifier strings (like `"super"`, `"alt"`, etc) are NOT case-sensitive. That basically means you may write modifier as "super", "SUPER" or "sUPeR", it would be interpreted the same.   
-But keys strings and other strings may be case-sensitive. Be careful with that.   
+Modifier strings (like `"super"`, `"alt"`, etc) are NOT case-sensitive. That basically means you may write modifier as "super", "SUPER" or "sUPeR", it would be interpreted the same. The same with keys. So `"mod+t"` would be interpreted the same as `"MoD+T"`  
+But, other strings like shortcut values (command to execute) ARE case-sensitive. Be careful with that.     
 ### How do I learn about config fields?
 This wiki provides up-to-date (or almost up-to-date) info about yatwm configs.   
 See pages `Config ..`, like `Config General` and others.   
