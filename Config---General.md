@@ -1,14 +1,15 @@
 The `general` table in yatwm is a config table with some basic info.   
-Current covered ver: v0.0.3   
+Current covered ver: v0.0.4    
 Fields:
 ## Mainmod 
 `mainmod` field specifies main shortcut modifier. You may use mainmod as just `mod` in shortcuts.    
 ### Default value
-"super" - Super key (aka "Win")   
+"super" / "win" - Super key (aka "Win")   
 ### Permitted values
-"Super" - Super key (aka "Win")    
+"Super" / "win" - Super key (aka "Win")    
 "Alt" - alt key   
 "Shift" - shift key    
+"ctrl" / "control" - ctrl key
 ### Example
 ```toml
 mainmod = "alt"
@@ -25,4 +26,13 @@ On linux and some other systems you may check your current shell using `echo $SH
 ### Example
 ```toml
 sh = "bash"
+```
+## Focus_new
+`focus_new` field is a boolean (true/false) value that determines whether WM should focus on new window or not.   
+In other words, if new window was just opened and `focus_new` set to `true`, WM would focus it.   
+### Default value
+`true`
+### Example
+```toml
+focus_new = false
 ```
