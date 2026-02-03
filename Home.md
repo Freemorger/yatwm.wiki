@@ -13,7 +13,8 @@ cd yatwm
 cargo build --release
 ```
 ### Running 
-You have several options.   
+Before running yatwm, please install Xorg server on your system through your package manager.   
+Then, you have several options.   
 1. Run straightaway
 ```sh
 # If you're in tui
