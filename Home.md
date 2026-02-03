@@ -2,6 +2,10 @@
 YATWM stands for "Yet Another Tilling Window Manager". It's build on classic X11 window protocol, which is supported on linux, BSDs, and through xquartz - on macos.    
 YATWM is simple, lightweight and highly configurable. You may write your configs in `~/.config/yatwm/yat.toml` file. Config specifications are described on `Config/..` pages in this wiki.     
 ## Getting started
+### Prerequisites 
+You would need those installed on your machine:  
+1. Xorg server - install from your package manager  
+2. Rustc, cargo - install using [rustup](https://rustup.rs) script
 ### Getting repo and building
 Since YATWM isn't yet present in package managers, you may build it yourself.   
 ```sh
@@ -43,6 +47,6 @@ sh = "zsh"
 "mod+t" = "alacritty"
 # Use Super+d to run rofi (app selector utility) or change to other. Again, ensure install
 "mod+d" = "rofi -show drun"
-# Use SUper+b to run firefox (or change to other browser). 
+# Use Super+b to run firefox (or change to other browser). 
 "mod+b" = "firefox"
 ```
