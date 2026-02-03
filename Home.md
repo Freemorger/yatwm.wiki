@@ -1,1 +1,47 @@
-Welcome to the yatwm wiki!
+## Welcome to the yatwm wiki!   
+YATWM stands for "Yet Another Tilling Window Manager". It's build on classic X11 window protocol, which is supported on linux, BSDs, and through xquartz - on macos.    
+YATWM is simple, lightweight and highly configurable. You may write your configs in `~/.config/yatwm/yat.toml` file. Config specifications are described on `Config/..` pages in this wiki.     
+## Getting started
+### Getting repo and building
+Since YATWM isn't yet present in package managers, you may build it yourself.   
+```sh
+# Clone repo with minimal depth (to make it faster and lighter)
+git clone --depth 1 https://github.com/Freemorger/yatwm.git  
+# Go to yatwm dir
+cd yatwm
+# Build (you would need rustc and cargo installed, see `rustup`)
+cargo build --release
+```
+### Running 
+You have several options.   
+1. Run straightaway
+```sh
+# If you're in tui
+./yatwm & 
+```
+2. X11 way:
+```
+# Add those to you `.xinitrc`:
+exec path/to/yatwm
+# Then, run `startx`. You also may enable `startx` on your system startup. See your init system manuals...    
+```
+3. Desktop Manager way:
+Many of us use DMs like `sddm`, `lightdm` and others. To add yatwm into those, please check their manuals.
+## Minimal Example config    
+`~/.config/yatwm/yat.toml`:
+```toml
+[general]
+# Mainmod is your main shortcuts modifier, which would be referred as `mod`
+# Super is the other name of Win button
+mainmod = "super"
+# Change it to your shell. You may check it on most systems using `echo $SHELL` terminal command
+sh = "zsh"
+
+[shortcuts]
+# Use Super+t to run terminal (alacritty or change to other). Ensure its installed
+"mod+t" = "alacritty"
+# Use Super+d to run rofi (app selector utility) or change to other. Again, ensure install
+"mod+d" = "rofi -show drun"
+# Use SUper+b to run firefox (or change to other browser). 
+"mod+b" = "firefox"
+```
