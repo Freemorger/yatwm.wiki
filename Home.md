@@ -56,19 +56,19 @@ def_wrksp_ctr = 3
 "mod+b" = "firefox"
 
 # Switching to workspaces (add more if needed)
-"super+alt+1" = {switch_workspace = 1}
-"super+alt+2" = {switch_workspace = 2}
-"super+alt+3" = {switch_workspace = 3}
+"mod+alt+1" = {switch_workspace = 1}
+"mod+alt+2" = {switch_workspace = 2}
+"mod+alt+3" = {switch_workspace = 3}
 
 # Going to next workspace (only if it already exist)
-"super+alt+h" = {delta_workspace = 1}
+"mod+alt+h" = {delta_workspace = 1}
 # Going to previous workspace (only if exists)
-"super+alt+l" = {delta_workspace = -1}
+"mod+alt+l" = {delta_workspace = -1}
 
 # moving to other workspaces
-"shift+1" = {move_to_workspace = 1}
-"shift+2" = {move_to_workspace = 2}
-"shift+3" = {move_to_workspace = 3}
+"mod+shift+1" = {move_to_workspace = 1}
+"mod+shift+2" = {move_to_workspace = 2}
+"mod+shift+3" = {move_to_workspace = 3}
 ```
 ## What's next?
 - Rice your yatwm - see [Config main info wiki page](https://github.com/Freemorger/yatwm/wiki/Config:-main-info)    
