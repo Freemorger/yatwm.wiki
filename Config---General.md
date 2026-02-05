@@ -1,5 +1,5 @@
 The `general` table in yatwm is a config table with some basic info.   
-Current covered ver: v0.0.4    
+Current covered ver: v0.1.1    
 Fields:
 ## Mainmod 
 `mainmod` field specifies main shortcut modifier. You may use mainmod as just `mod` in shortcuts.    
@@ -14,7 +14,7 @@ Fields:
 ```toml
 mainmod = "alt"
 [shortcuts]
-"mod+t" = "alacritty"
+"mod+t" = {command = "alacritty"}
 ```
 ## Sh
 `sh` field specifies which shell should yatwm use for running shortcuts in.
@@ -35,4 +35,14 @@ In other words, if new window was just opened and `focus_new` set to `true`, WM 
 ### Example
 ```toml
 focus_new = false
+```
+## def_wrksp_ctr
+`def_wrksp_ctr` means "Default Workspaces Count". It determines how much workspaces will be created on start.   
+You'd likely need to set this value based on how much workspaces you need.    
+Since `switch_workspace` shortcuts creating new workspace if there is no yet, this field is more of QoL.   
+### Permitted values
+Non-zero integers
+### Example
+```toml
+def_wrksp_ctr = 5
 ```
