@@ -32,7 +32,7 @@ exec path/to/yatwm
 ```
 3. Desktop Manager way:
 Many of us use DMs like `sddm`, `lightdm` and others. To add yatwm into those, please check their manuals.
-## Minimal Example config    
+## Usable Example config    
 `~/.config/yatwm/yat.toml`:
 ```toml
 [general]
@@ -43,6 +43,8 @@ mainmod = "super"
 sh = "zsh" 
 
 [shortcuts]
+# Use mod+alt+r to reload config on-fly
+"mod+alt+r" = {cfg_reload = 0}
 # Use Super+t to run terminal (alacritty or change to other). Ensure its installed
 "mod+t" = "alacritty"
 # Use Super+d to run rofi (app selector utility) or change to other. Again, ensure install
