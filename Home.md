@@ -38,9 +38,9 @@ Many of us use DMs like `sddm`, `lightdm` and others. To add yatwm into those, p
 [general]
 # Mainmod is your main shortcuts modifier, which would be referred as `mod`
 # Super is the other name of Win button
-mainmod = "super"
+mainmod = "super" 
 # Change it to your shell. You may check it on most systems using `echo $SHELL` terminal command
-sh = "zsh"
+sh = "zsh" 
 
 [shortcuts]
 # Use Super+t to run terminal (alacritty or change to other). Ensure its installed
@@ -49,6 +49,16 @@ sh = "zsh"
 "mod+d" = "rofi -show drun"
 # Use Super+b to run firefox (or change to other browser). 
 "mod+b" = "firefox"
+
+# Switching to workspaces (add more if needed)
+"super+alt+1" = {switch_workspace = 1}
+"super+alt+2" = {switch_workspace = 2}
+"super+alt+3" = {switch_workspace = 3}
+
+# Going to next workspace (only if it already exist)
+"super+alt+h" = {delta_workspace = 1}
+# Going to previous workspace (only if exists)
+"super+alt+l" = {delta_workspace = -1}
 ```
 ## What's next?
 - Rice your yatwm - see [Config main info wiki page](https://github.com/Freemorger/yatwm/wiki/Config:-main-info)    
