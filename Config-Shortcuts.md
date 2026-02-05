@@ -1,4 +1,4 @@
-Covered version: v0.1.0
+Covered version: v0.1.1
 
 # Main info and basic shortcuts
 
@@ -45,4 +45,33 @@ Positive or negative integers. 0 won't do anything.
 # Other values are less likely needed in practice,
 # but go with them if you really need.
 # ultimately, yatwm tries to be configurable.
+```
+## `move_to_workspace`
+MoveToWorkspace moves your currently focused window into other workspace.   
+### Permitted values 
+Non-negative integers   
+### Example usage
+```toml
+# Moves your current window to workspace 2
+"mod+shift+2" = {move_to_workspace = 2}
+```
+## `complex`
+`Complex` is a way to combine several actions into one. It's what you could roughly call "a script" but with yatwm actions.  
+### Permitted values
+Other actions
+### Example
+```toml
+# move to 2nd workspace and switch to it
+"alt+shift+2" = { complex = [
+    {move_to_workspace = 2},
+    {switch_workspace = 2}
+]}
+```
+## `cfg_reload`
+CfgReload allows you to dynamically reload yatwm configuration. So if you edit your config file and run shortcut with `cfg_reload`, yatwm would try to load new config you just wrote.   
+### Permitted values
+Due to technical reasons, `cfg_reload` currently needs any **non-zero integer** as value. The value wouldn't affect anything, but it has to be and has to be a non-zero integer.
+### Example
+```toml
+"mod+alt+r" = {cfg_reload = 0}
 ```
