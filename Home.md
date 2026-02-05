@@ -33,6 +33,7 @@ exec path/to/yatwm
 3. Desktop Manager way:
 Many of us use DMs like `sddm`, `lightdm` and others. To add yatwm into those, please check their manuals.
 ## Usable Example config    
+This is a pretty much usable basic config. For more info about each config field, please check out wiki `Config ..` pages for each table or start with a [config main wiki page](https://github.com/Freemorger/yatwm/wiki/Config:-main-info)
 `~/.config/yatwm/yat.toml`:
 ```toml
 [general]
@@ -40,7 +41,9 @@ Many of us use DMs like `sddm`, `lightdm` and others. To add yatwm into those, p
 # Super is the other name of Win button
 mainmod = "super" 
 # Change it to your shell. You may check it on most systems using `echo $SHELL` terminal command
-sh = "zsh" 
+sh = "bash" 
+# Default workspace count (just a bit of QoL)
+def_wrksp_ctr = 3
 
 [shortcuts]
 # Use mod+alt+r to reload config on-fly
@@ -61,6 +64,11 @@ sh = "zsh"
 "super+alt+h" = {delta_workspace = 1}
 # Going to previous workspace (only if exists)
 "super+alt+l" = {delta_workspace = -1}
+
+# moving to other workspaces
+"shift+1" = {move_to_workspace = 1}
+"shift+2" = {move_to_workspace = 2}
+"shift+3" = {move_to_workspace = 3}
 ```
 ## What's next?
 - Rice your yatwm - see [Config main info wiki page](https://github.com/Freemorger/yatwm/wiki/Config:-main-info)    
