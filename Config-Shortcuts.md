@@ -1,4 +1,4 @@
-Covered version: v0.1.1
+Covered version: v0.2.1
 
 # Main info and basic shortcuts
 
@@ -8,8 +8,29 @@ Config file has `shortcuts` table.
 
 Shortcuts may run shell command through `command` option or some yatwm actions which is listed later.   
 
-Following is a command shortcut example in config.   
+# Wildcards
+Since `0.2.1`, yatwm presents some wildcard patterns.
+## `|NUMBER|`
+`|NUMBER|` wildcards grabs all keys in range of 1..9.   
+**Alternative name**: `|ANYNUM|`
+### Example
+```toml
+"alt+|NUMBER|" = {..}
+```
+## `|WILDCARD|`
+`|WILDCARD|` grabs all keyboard keys: letters, digits, etc.    
+**Alt name**: `|ANYKEY|`
+## `get_from_cut`
+`get_from_cut` is a specific wildcard pattern for macro arguments. 
+### Example
+```toml
+# See macro wiki for more info
+# https://github.com/Freemorger/yatwm/wiki/Config-Macros
+"alt+|NUMBER|" = {expand_macro = ["switch!", {get_from_cut = {}}]}
+```
+
 ### Example command shortcut
+Following is a command shortcut example in config.
 ```toml
 [shortcuts]
 # Use main modifier key with t.
@@ -74,4 +95,39 @@ Due to technical reasons, `cfg_reload` currently needs any **non-zero integer** 
 ### Example
 ```toml
 "mod+alt+r" = {cfg_reload = 0}
+```
+## `focus_other`
+FocusOther lets you focus other window on your screen. 
+### Permitted values
+Integers.
+### Example
+```toml
+ # Would focus window that are right to you currently focused
+"mod+shift+l" = {focus_other = 1}
+ # Would focus window that are left to you currently focused
+"mod+shift+h" = {focus_other = -1}
+```
+## `expand_macro`
+ExpandMacro executes specified macrocommand with specified args. For more info about macros, see [macros wiki page](https://github.com/Freemorger/yatwm/wiki/Config-Macros). You may expand pretty much any macro except `define`     
+### Permitted values
+First value is macro name (string), second - arguments that we're passing. 
+> [!NOTE]
+> It doesn't matter whether your `[macros]` table defined before or after `[shortcuts]`.   
+
+> [!NOTE}
+> You may use `get_from_cut` if macro is parametrized. for more info, see [this](https://github.com/Freemorger/yatwm/wiki/Config-Shortcuts#get_from_cut)
+### Example
+```toml
+[macros]
+"grabto2" = {
+    define_actions = [
+        {move_to_workspace = 2},
+        {switch_workspace = 2}
+    ]
+}
+[shortcuts]
+"alt+shift+2" = {
+ # passing no args
+    expand_macro = ["grabto2", {none = {}}]
+}
 ```
