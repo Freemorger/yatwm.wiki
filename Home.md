@@ -1,6 +1,6 @@
 ## Welcome to the yatwm wiki!   
 YATWM stands for "Yet Another Tilling Window Manager". It's build on classic X11 window protocol, which is supported on linux, BSDs, and through xquartz - on macos.    
-YATWM is simple, lightweight and highly configurable. You may write your configs in `~/.config/yatwm/yat.toml` file. Config specifications are described on `Config/..` pages in this wiki.     
+YATWM is simple, lightweight and highly configurable (even has config macros). You may write your configs in `~/.config/yatwm/yat.toml` file. Config specifications are described on `Config/..` pages in this wiki.     
 ## Getting started
 ### Prerequisites 
 You would need those installed on your machine:  
@@ -49,11 +49,11 @@ def_wrksp_ctr = 3
 # Use mod+alt+r to reload config on-fly
 "mod+alt+r" = {cfg_reload = 0}
 # Use Super+t to run terminal (alacritty or change to other). Ensure its installed
-"mod+t" = "alacritty"
+"mod+t" = {command = "alacritty"}
 # Use Super+d to run rofi (app selector utility) or change to other. Again, ensure install
-"mod+d" = "rofi -show drun"
+"mod+d" = {command = "rofi -show drun"}
 # Use Super+b to run firefox (or change to other browser). 
-"mod+b" = "firefox"
+"mod+b" = {command = "firefox"}
 
 # Switching to workspaces (add more if needed)
 "mod+alt+1" = {switch_workspace = 1}
