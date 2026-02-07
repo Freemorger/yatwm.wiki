@@ -8,6 +8,16 @@ Config file has `shortcuts` table.
 
 Shortcuts may run shell command through `command` option or some yatwm actions which is listed later.   
 
+### Example command shortcut
+Following is a command shortcut example in config.
+```toml
+[shortcuts]
+# Use main modifier key with t.
+"mod+t" = {command = "alacritty"}  
+# Main modifier is specified in general table. See `https://github.com/Freemorger/yatwm/wiki/Config---General#mainmod`
+"ctrl+alt+b" = {command = "firefox"}
+```
+
 # Wildcards
 Since `0.2.1`, yatwm presents some wildcard patterns.
 ## `|NUMBER|`
@@ -21,23 +31,15 @@ Since `0.2.1`, yatwm presents some wildcard patterns.
 `|WILDCARD|` grabs all keyboard keys: letters, digits, etc.    
 **Alt name**: `|ANYKEY|`
 ## `get_from_cut`
-`get_from_cut` is a specific wildcard pattern for macro arguments. 
+`get_from_cut` is a specific wildcard pattern for macro arguments that would receive key from shortcut. 
 ### Example
 ```toml
+# Alt+1..alt+9 would work and pass the digit to macro
 # See macro wiki for more info
 # https://github.com/Freemorger/yatwm/wiki/Config-Macros
 "alt+|NUMBER|" = {expand_macro = ["switch!", {get_from_cut = {}}]}
 ```
 
-### Example command shortcut
-Following is a command shortcut example in config.
-```toml
-[shortcuts]
-# Use main modifier key with t.
-"mod+t" = {command = "alacritty"}  
-# Main modifier is specified in general table. See `https://github.com/Freemorger/yatwm/wiki/Config---General#mainmod`
-"ctrl+alt+b" = {command = "firefox"}
-```
 # Action shortcuts
 To manipulate YATWM state, you may do other thing rather than `command = ..`.
 ## `switch_workspace`
