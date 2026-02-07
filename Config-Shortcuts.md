@@ -114,7 +114,7 @@ First value is macro name (string), second - arguments that we're passing.
 > [!NOTE]
 > It doesn't matter whether your `[macros]` table defined before or after `[shortcuts]`.   
 
-> [!NOTE}
+> [!NOTE]
 > You may use `get_from_cut` if macro is parametrized. for more info, see [this](https://github.com/Freemorger/yatwm/wiki/Config-Shortcuts#get_from_cut)
 ### Example
 ```toml
